@@ -1,0 +1,18 @@
+# Raw KITTI datasets
+data/raw/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+
+# Large processed point clouds
+outputs/point_clouds/
