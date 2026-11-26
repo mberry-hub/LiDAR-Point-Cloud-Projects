@@ -3,10 +3,7 @@
 
 A progressive collection of hands-on projects exploring LiDAR point cloud processing, visualization, segmentation, and 3D object detection using Python and the KITTI Vision Benchmark dataset.
 
-The goal of this repository is to develop practical experience with LiDAR data and build an understanding of the techniques used in autonomous vehicle perception systems.
-
 Each project builds on previous work, progressing from exploratory data analysis to an integrated LiDAR perception pipeline.
-
 
 # Project 01: KITTI LiDAR Point Cloud Explorer
 
@@ -177,7 +174,7 @@ Only completed notebooks and modules need to exist initially. Additional files w
 
 ## Limitations
 
-This introductory project examines one LiDAR frame rather than the complete driving sequence.
+This project examines one LiDAR frame rather than the complete driving sequence.
 
 The analysis focuses on point cloud exploration and preprocessing. It does not perform automated object detection or classification.
 
