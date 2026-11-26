@@ -169,7 +169,7 @@ LiDAR/
 └── .gitignore
 ```
 
-Only completed notebooks and modules need to exist initially. Additional files will be added as the project series progresses.
+Additional files will be added as the project series progresses.
 
 
 ## Limitations
