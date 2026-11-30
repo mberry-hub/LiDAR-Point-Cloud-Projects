@@ -1,195 +1,43 @@
+# Automotive LiDAR Processing & 3D Perception
 
-# Automotive LiDAR Processing & 3D Perception with Python
+<p align="center">
+  <img src="outputs/figures/project_02/before_after_cleaning.png" alt="Original vs SOR vs ROR LiDAR point clouds" width="100%">
+</p>
 
-A progressive collection of hands-on projects exploring LiDAR point cloud processing, visualization, segmentation, and 3D object detection using Python and the KITTI Vision Benchmark dataset.
+A series of Python projects for processing automotive LiDAR point clouds from the KITTI Vision Benchmark Suite. The series starts with point-cloud exploration and cleaning and builds toward an integrated 3D perception pipeline.
 
-Each project builds on previous work, progressing from exploratory data analysis to an integrated LiDAR perception pipeline.
+## Project Index
 
-# Project 01: KITTI LiDAR Point Cloud Explorer
-
-## Overview
-
-This project performs exploratory data analysis (EDA) on automotive LiDAR point cloud data from the KITTI Vision Benchmark.
-
-The objective is to understand the structure, spatial distribution, and characteristics of LiDAR measurements through descriptive statistics, visualization, spatial filtering, and voxel downsampling.
-
-The analysis focuses on a single LiDAR frame captured from an autonomous driving research vehicle.
+| # | Project | Status |
+|---|---|---|
+| 01 | Point Cloud Exploration | Completed |
+| 02 | Point Cloud Cleaning & Noise Removal | In Progress |
+| 03 | Ground Plane Segmentation | Planned |
+| 04 | Obstacle Clustering | Planned |
+| 05 | 3D Bounding Box Generation | Planned |
+| 06 | Multi-frame LiDAR Visualization | Planned |
+| 07 | Object Detection Evaluation | Planned |
+| 08 | Integrated LiDAR Perception Pipeline | Planned |
 
 ## Dataset
 
-**Source:** KITTI Vision Benchmark Suite
+The first two projects use Velodyne LiDAR point clouds from KITTI Raw Data, specifically the urban driving sequence `2011_09_26_drive_0048`. The notebooks analyze a single frame from this sequence. The raw sensor data is available separately from KITTI.
 
-**Recording:** `2011_09_26_drive_0048`
+## Project 01 — Point Cloud Exploration
 
-**Category:** City
+Explores how points are distributed in a LiDAR frame using a bird’s-eye view, distance and reflectance histograms, spatial filtering, and voxel downsampling. The notebook compares point counts across voxel sizes and illustrates how preprocessing can reduce detail on small or distant objects.
 
-**Sensor:** Velodyne HDL-64E LiDAR
+## Project 02 — Point Cloud Cleaning & Noise Removal
 
-**Format:** Binary point cloud (.bin)
+Compares statistical outlier removal (SOR) and radius outlier removal (ROR). The notebook analyzes nearest-neighbor distances, evaluates different filter settings, and measures how the share of removed points varies with distance from the sensor. Outputs include a side-by-side comparison of the original cloud and both filtered clouds, CSV summaries, and NumPy arrays of retained point indices.
 
-**Recording length:** 28 frames
+## Repository Layout
 
-**Dataset website:** https://www.cvlibs.net/datasets/kitti/
+- `notebooks/` contains the analysis notebooks.
+- `outputs/figures/project_01/` contains the exploration figures.
+- `outputs/figures/project_02/` contains the noise removal figures.
+- `outputs/results/project_02/` contains the filter summaries and retained point indices.
 
-Each LiDAR point contains four attributes:
+## Technology Stack
 
-| Attribute | Description |
-|-----------|-------------|
-| X | Forward/backward position (meters) |
-| Y | Left/right position (meters) |
-| Z | Vertical position (meters) |
-| Reflectance | LiDAR return reflectance value |
-
-The dataset uses coordinates relative to the LiDAR sensor.
-
-## Technologies
-
-- Python
-- Jupyter Notebook
-- NumPy
-- Pandas
-- Matplotlib
-- Open3D
-
-## Methodology
-
-### 1. Data Loading and Inspection
-
-Loaded KITTI binary point cloud data into a NumPy array and converted it to a Pandas DataFrame.
-
-Examined:
-
-- Point count and array dimensions
-- Data types
-- XYZ coordinates and reflectance
-- Missing and non-finite values
-- Duplicate records
-
-### 2. Descriptive Statistics
-
-Calculated statistical summaries of the point cloud, including:
-
-- Minimum and maximum values
-- Mean and median
-- Standard deviation
-- Spatial extent
-- Euclidean distance from the LiDAR sensor
-
-### 3. Point Cloud Visualization
-
-Created 2D visualizations using Matplotlib and interactive 3D visualizations using Open3D.
-
-Visualizations included:
-
-- Bird's-eye view of the point cloud
-- Distance distribution histogram
-- Reflectance distribution histogram
-- Height-colored 3D point cloud
-
-### 4. Spatial Filtering
-
-Applied a distance-based filter to retain points located within 20 meters of the LiDAR sensor.
-
-Compared the number of points before and after filtering.
-
-### 5. Voxel Downsampling
-
-Applied voxel grid downsampling to reduce point cloud density.
-
-Compared voxel sizes of:
-
-- 0.10 meters
-- 0.20 meters
-- 0.50 meters
-- 1.00 meters
-
-Evaluated how voxel size affects the number of retained points and the level of geometric detail.
-
----
-
-## Results and Visualizations
-
-### 1. Bird's-Eye View
-
-Top-down visualization of the LiDAR point cloud using X and Y coordinates, with points colored by their Z values.
-
-![KITTI LiDAR Bird's-Eye View](outputs/figures/birds_eye_view.png)
-
-### 2. Distance Distribution
-
-Histogram showing the distribution of point distances from the LiDAR sensor.
-
-![LiDAR Distance Distribution](outputs/figures/distance_distribution.png)
-
-### 3. Reflectance Distribution
-
-Histogram showing the frequency distribution of LiDAR reflectance measurements.
-
-![LiDAR Reflectance Distribution](outputs/figures/reflectance_distribution.png)
-
-### 4. Voxel Downsampling Comparison
-
-Comparison of point counts after applying different voxel grid sizes.
-
-![Voxel Downsampling Comparison](outputs/figures/voxel_comparison.png)
-
----
-
-
-
-
-
-## Project Structure
-
-```text
-LiDAR/
-├── data/
-│   ├── raw/
-│   └── processed/
-├── notebooks/
-│   ├── 01_point_cloud_exploration.ipynb
-│   ├── 02_noise_removal.ipynb
-│   ├── 03_ground_segmentation.ipynb
-│   ├── 04_obstacle_clustering.ipynb
-│   ├── 05_bounding_boxes.ipynb
-│   ├── 06_multiframe_visualization.ipynb
-│   ├── 07_detection_evaluation.ipynb
-│   └── 08_perception_pipeline.ipynb
-├── src/
-├── outputs/
-│   ├── figures/
-│   │   ├── birds_eye_view.png
-│   │   ├── distance_distribution.png
-│   │   ├── reflectance_distribution.png
-│   │   └── voxel_comparison.png
-│   ├── point_clouds/
-│   └── results/
-├── README.md
-├── requirements.txt
-└── .gitignore
-```
-
-Additional files will be added as the project series progresses.
-
-
-## Limitations
-
-This project examines one LiDAR frame rather than the complete driving sequence.
-
-The analysis focuses on point cloud exploration and preprocessing. It does not perform automated object detection or classification.
-
-Voxel downsampling and spatial filtering reduce data volume but may remove details useful for identifying small or distant objects.
-
-## Future Work
-
-The next project will investigate point cloud cleaning and noise removal using statistical outlier removal and radius-based filtering.
-
-Later projects will introduce:
-
-- Ground plane segmentation
-- Obstacle clustering
-- 3D bounding boxes
-- Multi-frame analysis
-- Object detection evaluation
-- Integrated LiDAR perception processing
-
+Python, NumPy, Pandas, Matplotlib, and Open3D. The notebooks were developed in PyCharm and Jupyter Notebook.
