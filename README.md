@@ -10,8 +10,8 @@ A series of Python projects for processing automotive LiDAR point clouds from th
 
 | # | Project | Status |
 |---|---|---|
-| 01 | Point Cloud Exploration | Completed |
-| 02 | Point Cloud Cleaning & Noise Removal | In Progress |
+| 01 | [Point Cloud Exploration](docs/01_Point_Cloud_Exploration.md) | Completed |
+| 02 | [Point Cloud Cleaning & Noise Removal](docs/02_Noise_Removal.md) | In Progress |
 | 03 | Ground Plane Segmentation | Planned |
 | 04 | Obstacle Clustering | Planned |
 | 05 | 3D Bounding Box Generation | Planned |
